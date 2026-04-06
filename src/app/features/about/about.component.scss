@@ -1,0 +1,402 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ── Page Hero ──────────────────────────────────────────────────────────────
+.page-hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: $space-20;
+  background: $color-navy;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba($color-navy-light, 0.7) 0%, transparent 60%),
+      linear-gradient(160deg, rgba($color-gold, 0.05) 0%, transparent 50%);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba($color-gold, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($color-gold, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+  }
+
+  &__content {
+    position: relative;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp($fs-4xl, 6vw, $fs-7xl);
+    font-weight: $fw-light;
+    color: $color-white;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-block: $space-3 $space-3;
+  }
+
+  &__subtitle {
+    font-size: $fs-lg;
+    color: rgba($color-gold, 0.8);
+    font-weight: $fw-light;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+}
+
+// ── Bio ────────────────────────────────────────────────────────────────────
+.bio {
+  background: $color-white;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-16;
+    align-items: start;
+
+    @include lg {
+      grid-template-columns: 380px 1fr;
+    }
+  }
+
+  &__portrait {
+    position: relative;
+    height: 480px;
+  }
+
+  &__portrait-border {
+    position: absolute;
+    top: -$space-5;
+    left: -$space-5;
+    right: $space-5;
+    bottom: $space-5;
+    border: 2px solid rgba($color-gold, 0.25);
+    border-radius: $radius-md;
+  }
+
+  &__portrait-card {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, $color-navy-mid, $color-navy);
+    border-radius: $radius-md;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+    text-align: center;
+    padding: $space-8;
+  }
+
+  &__initials {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, $color-gold, $color-gold-light);
+    color: $color-navy;
+    font-family: $font-display;
+    font-size: $fs-4xl;
+    font-weight: $fw-semi;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: $space-2;
+  }
+
+  &__portrait-name {
+    font-family: $font-display;
+    font-size: $fs-2xl;
+    font-weight: $fw-medium;
+    color: $color-white;
+    margin: 0;
+  }
+
+  &__portrait-title {
+    font-size: $fs-sm;
+    color: rgba($color-gold, 0.8);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  &__portrait-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    justify-content: center;
+    margin-top: $space-3;
+  }
+
+  &__paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    margin-bottom: $space-8;
+
+    p {
+      font-size: $fs-lg;
+      line-height: 1.8;
+      color: $color-gray-600;
+      font-weight: $fw-light;
+      margin: 0;
+    }
+
+    em {
+      font-style: italic;
+      color: $color-navy;
+    }
+  }
+}
+
+.badge-pill {
+  display: inline-block;
+  padding: $space-1 $space-3;
+  background: rgba($color-gold, 0.12);
+  color: $color-gold;
+  border: 1px solid rgba($color-gold, 0.3);
+  border-radius: $radius-full;
+  font-size: $fs-xs;
+  font-weight: $fw-medium;
+  letter-spacing: 0.06em;
+}
+
+// ── Timeline ───────────────────────────────────────────────────────────────
+.timeline-section {
+  background: $color-off-white;
+}
+
+.timeline {
+  margin-top: $space-12;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  &__item {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0 $space-8;
+
+    &:last-child .timeline__line {
+      display: none;
+    }
+  }
+
+  &__marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, $color-gold, $color-gold-light);
+    border-radius: 50%;
+    border: 3px solid $color-off-white;
+    box-shadow: 0 0 0 2px $color-gold;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  &__line {
+    width: 2px;
+    flex-grow: 1;
+    background: rgba($color-gold, 0.2);
+    margin-top: $space-2;
+    margin-bottom: 0;
+    min-height: $space-8;
+  }
+
+  &__body {
+    padding-bottom: $space-12;
+  }
+
+  &__years {
+    font-size: $fs-xs;
+    font-weight: $fw-semi;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-gold;
+    display: block;
+    margin-bottom: $space-2;
+  }
+
+  &__role {
+    font-family: $font-display;
+    font-size: $fs-2xl;
+    font-weight: $fw-medium;
+    color: $color-navy;
+    margin-bottom: $space-1;
+  }
+
+  &__firm {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $color-gray-400;
+    margin-bottom: $space-4;
+    letter-spacing: 0.02em;
+  }
+
+  &__desc {
+    font-size: $fs-base;
+    line-height: 1.75;
+    color: $color-gray-600;
+    max-width: 680px;
+    margin: 0;
+  }
+}
+
+// ── Education ──────────────────────────────────────────────────────────────
+.education-section {
+  background: $color-white;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-16;
+
+  @include lg {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  margin-top: $space-10;
+}
+
+.edu-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: $space-4;
+  align-items: start;
+  padding-bottom: $space-6;
+  border-bottom: 1px solid $color-gray-200;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__year {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-light;
+    color: $color-gold;
+    line-height: 1.2;
+  }
+
+  &__degree {
+    font-family: $font-display;
+    font-size: $fs-lg;
+    font-weight: $fw-medium;
+    color: $color-navy;
+    margin-bottom: $space-1;
+  }
+
+  &__institution {
+    font-size: $fs-sm;
+    color: $color-gray-600;
+    margin: 0;
+  }
+}
+
+// ── Awards ─────────────────────────────────────────────────────────────────
+.awards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: $space-10;
+}
+
+.award-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: $space-4;
+  align-items: center;
+  padding-block: $space-4;
+  border-bottom: 1px solid $color-gray-200;
+
+  &:first-child {
+    border-top: 1px solid $color-gray-200;
+  }
+
+  &__year {
+    font-size: $fs-xs;
+    font-weight: $fw-semi;
+    color: $color-gold;
+    letter-spacing: 0.08em;
+  }
+
+  &__title {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $color-gray-800;
+    margin: 0;
+  }
+}
+
+// ── Skills ─────────────────────────────────────────────────────────────────
+.skills-section {
+  background: $color-navy;
+
+  .section-title {
+    color: $color-white;
+  }
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  margin-top: $space-12;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-8 $space-16;
+  }
+}
+
+.skill-bar {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-3;
+  }
+
+  &__name {
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: rgba($color-white, 0.85);
+    letter-spacing: 0.02em;
+  }
+
+  &__pct {
+    font-family: $font-display;
+    font-size: $fs-lg;
+    font-weight: $fw-light;
+    color: $color-gold;
+  }
+
+  &__track {
+    height: 4px;
+    background: rgba($color-white, 0.1);
+    border-radius: $radius-full;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-gold, $color-gold-light);
+    border-radius: $radius-full;
+    transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}

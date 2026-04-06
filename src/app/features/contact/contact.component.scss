@@ -1,0 +1,375 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ── Page Hero ──────────────────────────────────────────────────────────────
+.page-hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: $space-20;
+  background: $color-navy;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 70% at 90% 30%, rgba($color-navy-light, 0.7) 0%, transparent 60%),
+      linear-gradient(160deg, rgba($color-gold, 0.05) 0%, transparent 50%);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba($color-gold, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($color-gold, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+  }
+
+  &__content {
+    position: relative;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp($fs-4xl, 6vw, $fs-7xl);
+    font-weight: $fw-light;
+    color: $color-white;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-block: $space-3 $space-4;
+  }
+
+  &__subtitle {
+    font-size: $fs-lg;
+    color: rgba($color-white, 0.6);
+    font-weight: $fw-light;
+    max-width: 480px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+// ── Contact Grid ───────────────────────────────────────────────────────────
+.contact-section {
+  background: $color-off-white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-10;
+  align-items: start;
+
+  @include lg {
+    grid-template-columns: 380px 1fr;
+    gap: $space-16;
+  }
+}
+
+// ── Info Panel ─────────────────────────────────────────────────────────────
+.contact-info {
+  &__heading {
+    font-family: $font-display;
+    font-size: clamp($fs-3xl, 3vw, $fs-4xl);
+    font-weight: $fw-light;
+    color: $color-navy;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: $space-5;
+  }
+
+  &__text {
+    font-size: $fs-base;
+    line-height: 1.75;
+    color: $color-gray-600;
+    font-weight: $fw-light;
+    margin-bottom: $space-10;
+  }
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  margin-bottom: $space-8;
+}
+
+.contact-detail {
+  display: flex;
+  gap: $space-4;
+  align-items: flex-start;
+
+  &__icon {
+    font-size: $fs-lg;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__label {
+    font-size: $fs-xs;
+    font-weight: $fw-semi;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $color-gold;
+    margin-bottom: $space-1;
+    margin: 0 0 $space-1;
+  }
+
+  &__value {
+    font-size: $fs-sm;
+    color: $color-gray-600;
+    white-space: pre-line;
+    margin: 0;
+    line-height: 1.6;
+
+    &--link {
+      display: inline-block;
+      transition: color $transition-fast;
+
+      &:hover {
+        color: $color-gold;
+      }
+    }
+  }
+}
+
+.contact-note {
+  padding: $space-5;
+  background: rgba($color-gold, 0.07);
+  border-left: 3px solid $color-gold;
+  border-radius: 0 $radius-sm $radius-sm 0;
+
+  p {
+    font-size: $fs-sm;
+    line-height: 1.65;
+    color: $color-gray-600;
+    margin: 0;
+  }
+
+  strong {
+    display: block;
+    color: $color-navy;
+    font-weight: $fw-medium;
+    margin-bottom: $space-1;
+    font-size: $fs-sm;
+  }
+}
+
+// ── Form ───────────────────────────────────────────────────────────────────
+.contact-form-wrapper {
+  background: $color-white;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  padding: $space-10;
+  border: 1px solid $color-gray-200;
+
+  @include md {
+    padding: $space-12;
+  }
+}
+
+.contact-form {
+  &__heading {
+    font-family: $font-display;
+    font-size: $fs-2xl;
+    font-weight: $fw-medium;
+    color: $color-navy;
+    margin-bottom: $space-8;
+    padding-bottom: $space-6;
+    border-bottom: 1px solid $color-gray-200;
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-5;
+
+  &--error {
+    .form-input,
+    .form-textarea,
+    .form-select {
+      border-color: $color-error;
+
+      &:focus {
+        box-shadow: 0 0 0 3px rgba($color-error, 0.12);
+      }
+    }
+  }
+}
+
+.form-label {
+  font-size: $fs-sm;
+  font-weight: $fw-medium;
+  color: $color-navy;
+  letter-spacing: 0.01em;
+}
+
+.optional {
+  font-weight: $fw-regular;
+  color: $color-gray-400;
+  font-size: $fs-xs;
+}
+
+%form-control {
+  width: 100%;
+  padding: $space-3 $space-4;
+  border: 1.5px solid $color-gray-200;
+  border-radius: $radius-sm;
+  font-family: $font-body;
+  font-size: $fs-base;
+  color: $color-gray-800;
+  background: $color-white;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+  outline: none;
+
+  &::placeholder {
+    color: $color-gray-400;
+    font-weight: $fw-light;
+  }
+
+  &:hover {
+    border-color: $color-gray-400;
+  }
+
+  &:focus {
+    border-color: $color-gold;
+    box-shadow: 0 0 0 3px rgba($color-gold, 0.12);
+  }
+}
+
+.form-input {
+  @extend %form-control;
+}
+
+.form-textarea {
+  @extend %form-control;
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+.form-select {
+  @extend %form-control;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%239a9488' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right $space-4 center;
+  padding-right: $space-10;
+  cursor: pointer;
+}
+
+.form-error {
+  font-size: $fs-xs;
+  color: $color-error;
+  font-weight: $fw-medium;
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+
+  &::before {
+    content: '⚠';
+    font-size: 0.7rem;
+  }
+}
+
+.form-error-banner {
+  background: rgba($color-error, 0.08);
+  border: 1px solid rgba($color-error, 0.2);
+  color: $color-error;
+  padding: $space-4;
+  border-radius: $radius-sm;
+  font-size: $fs-sm;
+  margin-bottom: $space-5;
+}
+
+.form-submit {
+  width: 100%;
+  justify-content: center;
+  padding-block: $space-4;
+  font-size: $fs-base;
+  margin-bottom: $space-5;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+}
+
+.form-disclaimer {
+  font-size: $fs-xs;
+  line-height: 1.65;
+  color: $color-gray-400;
+  text-align: center;
+  margin: 0;
+}
+
+// ── Spinner ────────────────────────────────────────────────────────────────
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba($color-navy, 0.3);
+  border-top-color: $color-navy;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ── Success Panel ──────────────────────────────────────────────────────────
+.success-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: $space-12 $space-8;
+
+  &__icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, $color-gold, $color-gold-light);
+    color: $color-navy;
+    font-size: $fs-2xl;
+    font-weight: $fw-bold;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: $space-6;
+    box-shadow: $shadow-gold;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $fs-3xl;
+    font-weight: $fw-light;
+    color: $color-navy;
+    margin-bottom: $space-4;
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    font-size: $fs-base;
+    line-height: 1.75;
+    color: $color-gray-600;
+    max-width: 440px;
+    margin-bottom: $space-8;
+    font-weight: $fw-light;
+  }
+}

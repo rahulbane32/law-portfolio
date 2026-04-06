@@ -1,0 +1,134 @@
+<!-- ═══ PAGE HERO ═══════════════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container page-hero__content">
+    <span class="section-label">About</span>
+    <h1 class="page-hero__title">Adv. Rajesh Ganpat Bane</h1>
+    <p class="page-hero__subtitle">B.Com LLB GDC | Criminal & Family Lawyer · 21+ Years of Experience</p>
+  </div>
+</section>
+
+<!-- ═══ BIO ═════════════════════════════════════════════════════════════════ -->
+<section class="section-pad bio">
+  <div class="container bio__inner">
+    <div class="bio__portrait-col">
+      <div class="bio__portrait">
+        <div class="bio__portrait-border"></div>
+        <div class="bio__portrait-card">
+          <span class="bio__initials">RB</span>
+          <p class="bio__portrait-name">Adv. Rajesh Ganpat Bane</p>
+          <p class="bio__portrait-title">Criminal & Family Lawyer</p>
+          <div class="bio__portrait-badges">
+            <span class="badge-pill">B.Com LLB, GDC</span>
+            <span class="badge-pill">LawRato Certified</span>
+            <span class="badge-pill">21+ Years Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bio__text-col">
+      <span class="section-label">Biography</span>
+      <h2 class="section-title">Committed to Justice.<br>Focused on Results.</h2>
+      <div class="bio__paragraphs">
+        <p>
+          Adv. Rajesh Ganpat Bane is a highly respected Indian lawyer specializing in criminal and family law,
+          with over 21 years of experience. He has successfully represented clients in divorce, domestic violence, 
+          motor accident cases, and criminal matters, ensuring justice and fairness for all.
+        </p>
+        <p>
+          A graduate of B.Com LLB from GDC, Rajesh is a member of the Bar Council of Maharashtra & Goa and 
+          actively practices across Mumbai's City Civil Court, Family Courts, and Metropolitan Magistrate Courts.
+        </p>
+        <p>
+          His approach combines detailed legal knowledge with practical problem-solving, 
+          guiding clients through complex legal challenges with clarity and confidence.
+        </p>
+      </div>
+      <a class="btn-primary" routerLink="/contact">Consult Adv. Bane</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE TIMELINE ══════════════════════════════════════════════════ -->
+<section class="section-pad timeline-section">
+  <div class="container">
+    <span class="section-label">Career</span>
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="timeline">
+      @for (item of experience; track item.firm) {
+        <div class="timeline__item">
+          <div class="timeline__marker">
+            <div class="timeline__dot"></div>
+            <div class="timeline__line"></div>
+          </div>
+          <div class="timeline__body">
+            <span class="timeline__years">{{ item.years }}</span>
+            <h3 class="timeline__role">{{ item.role }}</h3>
+            <p class="timeline__firm">{{ item.firm }}</p>
+            <p class="timeline__desc">{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EDUCATION ════════════════════════════════════════════════════════════ -->
+<section class="section-pad education-section">
+  <div class="container edu-grid">
+    <div>
+      <span class="section-label">Academia</span>
+      <h2 class="section-title">Education</h2>
+
+      <div class="edu-list">
+        @for (item of education; track item.degree) {
+          <div class="edu-item">
+            <span class="edu-item__year">{{ item.year }}</span>
+            <div>
+              <p class="edu-item__degree">{{ item.degree }}</p>
+              <p class="edu-item__institution">{{ item.institution }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div>
+      <span class="section-label">Recognition</span>
+      <h2 class="section-title">Awards &amp; Honors</h2>
+
+      <div class="awards-list">
+        @for (award of awards; track award.title) {
+          <div class="award-item">
+            <span class="award-item__year">{{ award.year }}</span>
+            <p class="award-item__title">{{ award.title }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══════════════════════════════════════════════════════════════ -->
+<section class="section-pad skills-section">
+  <div class="container">
+    <span class="section-label">Expertise</span>
+    <h2 class="section-title">Areas of Proficiency</h2>
+
+    <div class="skills-grid">
+      @for (skill of skills; track skill.name) {
+        <div class="skill-bar">
+          <div class="skill-bar__header">
+            <span class="skill-bar__name">{{ skill.name }}</span>
+            <span class="skill-bar__pct">{{ skill.level }}%</span>
+          </div>
+          <div class="skill-bar__track">
+            <div class="skill-bar__fill" [style.width.%]="skill.level"></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

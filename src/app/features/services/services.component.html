@@ -1,0 +1,76 @@
+<!-- ═══ PAGE HERO ═══════════════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container page-hero__content">
+    <span class="section-label">What We Offer</span>
+    <h1 class="page-hero__title">Practice Areas</h1>
+    <p class="page-hero__subtitle">
+      Expert legal counsel across six core disciplines, delivered with precision and integrity.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ PRACTICE AREAS GRID ══════════════════════════════════════════════════ -->
+<section class="section-pad practice-section">
+  <div class="container">
+    <div class="practice-grid">
+      @for (area of practiceAreas; track area.title) {
+        <div class="practice-card">
+          <div class="practice-card__header">
+            <span class="practice-card__icon">{{ area.icon }}</span>
+            <h2 class="practice-card__title">{{ area.title }}</h2>
+          </div>
+          <p class="practice-card__desc">{{ area.description }}</p>
+          <ul class="practice-card__bullets">
+            @for (bullet of area.bullets; track bullet) {
+              <li>
+                <span class="bullet-dot"></span>
+                {{ bullet }}
+              </li>
+            }
+          </ul>
+          <a class="practice-card__cta" routerLink="/contact">
+            Discuss Your Case
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ════════════════════════════════════════════════════════ -->
+<section class="section-pad process-section">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <span class="section-label">Our Approach</span>
+      <h2 class="section-title">How We Work</h2>
+      <p class="section-subtitle">
+        A streamlined, client-focused process designed to deliver results efficiently and transparently.
+      </p>
+    </div>
+
+    <div class="process-steps">
+      @for (step of process; track step.step) {
+        <div class="process-step">
+          <span class="process-step__number">{{ step.step }}</span>
+          <h3 class="process-step__title">{{ step.title }}</h3>
+          <p class="process-step__desc">{{ step.desc }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOTTOM CTA ══════════════════════════════════════════════════════════ -->
+<section class="services-cta">
+  <div class="container services-cta__inner">
+    <div>
+      <h2 class="services-cta__title">Not Sure Which Service You Need?</h2>
+      <p class="services-cta__text">Schedule a free consultation and Jonathan will advise you on the best path forward.</p>
+    </div>
+    <a class="btn-primary" routerLink="/contact">Get Free Consultation</a>
+  </div>
+</section>

@@ -1,0 +1,183 @@
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__bg">
+    <div class="hero__overlay"></div>
+    <div class="hero__grid-pattern"></div>
+  </div>
+
+  <div class="container hero__content">
+    <div class="hero__text">
+      <span class="section-label hero__label">Mumbai's Premier Legal Counsel</span>
+      <h1 class="hero__title">
+        When It Matters Most,<br>
+        <em class="hero__title-em">You Deserve</em><br>
+        The Best Defense.
+      </h1>
+      <p class="hero__subtitle">
+        Adv. R.G.Bane brings over two decades of courtroom excellence to every case.
+        Whether you're protecting your business, your family, or your freedom 
+        we fight relentlessly for your rights.
+      </p>
+      <div class="hero__actions">
+        <a class="btn-primary" routerLink="/contact">
+          Schedule Free Consultation
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a class="btn-outline" routerLink="/about">
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating Badge -->
+    <div class="hero__badge">
+      <div class="badge__inner">
+        <span class="badge__number">20+</span>
+        <span class="badge__label">Years of<br>Excellence</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ STATS BAR ══════════════════════════════════════════════════════════ -->
+<section class="stats-bar">
+  <div class="container stats-bar__grid">
+    @for (stat of stats; track stat.label) {
+      <div class="stat-item">
+        <span class="stat-item__value">{{ stat.value }}</span>
+        <span class="stat-item__label">{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ═══ SERVICES PREVIEW ════════════════════════════════════════════════════ -->
+<section class="section-pad services-preview">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Practice Areas</h2>
+      <p class="section-subtitle">
+        Comprehensive legal representation across multiple disciplines,
+        delivered with precision and unwavering commitment.
+      </p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title) {
+        <div class="service-card">
+          <span class="service-card__icon">{{ service.icon }}</span>
+          <h3 class="service-card__title">{{ service.title }}</h3>
+          <p class="service-card__desc">{{ service.description }}</p>
+          <a class="service-card__link" routerLink="/services">
+            Learn More
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      }
+    </div>
+
+    <div class="services-preview__cta">
+      <a class="btn-outline-dark" routerLink="/services">View All Practice Areas</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE US ═══════════════════════════════════════════════════════ -->
+<section class="section-pad why-us">
+  <div class="container why-us__inner">
+    <div class="why-us__image-side">
+      <div class="why-us__image-block">
+        <div class="why-us__image-accent"></div>
+        <div class="why-us__image-placeholder">
+          <span class="why-us__initials">RG</span>
+          <p>Adv.R.G.Bane</p>
+          <p class="why-us__years">Attorney · 2005 – Present</p>
+        </div>
+      </div>
+    </div>
+
+   <div class="why-us__content">
+  <span class="section-label">Why Choose Us</span>
+  <h2 class="section-title">A Legacy Built<br>on Justice & Care</h2>
+  <p class="why-us__text">
+    Founded on the principles of integrity, dedication, and client-first advocacy,
+    Adv. R.G. Bane has earned a reputation as one of India’s most trusted legal practitioners,
+    specializing in criminal, family, and civil matters.
+  </p>
+  <ul class="why-us__list">
+    <li>
+      <div class="why-us__check">✓</div>
+      <div>
+        <strong>Experienced Criminal & Family Lawyer</strong>
+        <p>Decades of expertise handling complex criminal, family, and civil cases across India.</p>
+      </div>
+    </li>
+    <li>
+      <div class="why-us__check">✓</div>
+      <div>
+        <strong>Transparent Communication</strong>
+        <p>Clients are guided step by step with clear advice and regular updates. No confusion, just clarity.</p>
+      </div>
+    </li>
+    <li>
+      <div class="why-us__check">✓</div>
+      <div>
+        <strong>Proven Track Record</strong>
+        <p>Successfully represented hundreds of clients with a high success rate and countless satisfied families.</p>
+      </div>
+    </li>
+  </ul>
+  <a class="btn-primary" routerLink="/about">Learn More About Us</a>
+</div>
+
+<!-- ═══ TESTIMONIALS ════════════════════════════════════════════════════════ -->
+<section class="section-pad testimonials">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <span class="section-label">Client Stories</span>
+      <h2 class="section-title">What Our Clients Say</h2>
+    </div>
+
+    <div class="testimonials__grid">
+      @for (t of testimonials; track t.author) {
+        <div class="testimonial-card">
+          <div class="testimonial-card__quote-mark">"</div>
+          <p class="testimonial-card__quote">{{ t.quote }}</p>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar">{{ t.initials }}</div>
+            <div>
+              <p class="testimonial-card__name">{{ t.author }}</p>
+              <p class="testimonial-card__role">{{ t.role }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══════════════════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="cta-banner__bg"></div>
+  <div class="container cta-banner__content">
+    <h2 class="cta-banner__title">Your Case Deserves<br>Expert Attention.</h2>
+    <p class="cta-banner__subtitle">
+      The first consultation is always free. Let's talk about how we can help you.
+    </p>
+    <div class="cta-banner__actions">
+      <a class="btn-primary" routerLink="/contact">Get a Free Consultation</a>
+      <a class="btn-outline" href="tel:+918655402909">Call +91 8655402909</a>
+    </div>
+  </div>
+</section>

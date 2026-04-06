@@ -1,0 +1,188 @@
+<!-- ═══ PAGE HERO ═══════════════════════════════════════════════════════════ -->
+<section class="page-hero">
+  <div class="page-hero__bg"></div>
+  <div class="container page-hero__content">
+    <span class="section-label">Get In Touch</span>
+    <h1 class="page-hero__title">Contact Us</h1>
+    <p class="page-hero__subtitle">
+      Every case begins with a conversation.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ CONTACT BODY ════════════════════════════════════════════════════════ -->
+<section class="section-pad contact-section">
+  <div class="container contact-grid">
+
+    <!-- ── Left: Info Panel ────────────────────────────────────────────── -->
+    <aside class="contact-info">
+      <h2 class="contact-info__heading">Let's Discuss<br>Your Case</h2>
+      <p class="contact-info__text">
+        Whether you're facing a legal crisis or planning ahead, Adv.R.G.Bane is ready
+        to provide honest, expert guidance tailored to your situation.
+      </p>
+
+      <div class="contact-details">
+        @for (detail of contactDetails; track detail.label) {
+          <div class="contact-detail">
+            <span class="contact-detail__icon">{{ detail.icon }}</span>
+            <div>
+              <p class="contact-detail__label">{{ detail.label }}</p>
+              @if (detail.href) {
+                <a [href]="detail.href" class="contact-detail__value contact-detail__value--link">
+                  {{ detail.value }}
+                </a>
+              } @else {
+                <p class="contact-detail__value">{{ detail.value }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="contact-note">
+        <p>
+          <strong>Strict Confidentiality</strong><br>
+          All communications are protected by attorney-client privilege.
+          Your information is never shared.
+        </p>
+      </div>
+    </aside>
+
+    <!-- ── Right: Form ─────────────────────────────────────────────────── -->
+    <div class="contact-form-wrapper">
+
+      <!-- Success State -->
+      @if (isSubmitted()) {
+        <div class="success-panel animate-fade-up">
+          <div class="success-panel__icon">✓</div>
+          <h3 class="success-panel__title">Message Received</h3>
+          <p class="success-panel__text">
+            Thank you for reaching out. ADV. R.G Bane's team will review your inquiry and
+            contact you within one business day to schedule your consultation.
+          </p>
+          <button class="btn-primary" (click)="resetForm()">Send Another Message</button>
+        </div>
+      }
+
+      <!-- Form -->
+      @if (!isSubmitted()) {
+        <form
+          class="contact-form"
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          novalidate
+        >
+          <h3 class="contact-form__heading">Free Consultation Request</h3>
+
+          <!-- Name + Email Row -->
+          <div class="form-row">
+            <div class="form-field" [class.form-field--error]="isInvalid(name)">
+              <label class="form-label" for="name">Full Name *</label>
+              <input
+                id="name"
+                type="text"
+                class="form-input"
+                formControlName="name"
+                placeholder="Your name"
+                autocomplete="name"
+              >
+              @if (isInvalid(name)) {
+                <span class="form-error">{{ getError(name, 'Name') }}</span>
+              }
+            </div>
+
+            <div class="form-field" [class.form-field--error]="isInvalid(email)">
+              <label class="form-label" for="email">Email Address *</label>
+              <input
+                id="email"
+                type="email"
+                class="form-input"
+                formControlName="email"
+                placeholder="your@email.com"
+                autocomplete="email"
+              >
+              @if (isInvalid(email)) {
+                <span class="form-error">{{ getError(email, 'Email') }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Phone + Practice Area Row -->
+          <div class="form-row">
+            <div class="form-field" [class.form-field--error]="isInvalid(phone)">
+              <label class="form-label" for="phone">Phone Number <span class="optional">(Optional)</span></label>
+              <input
+                id="phone"
+                type="tel"
+                class="form-input"
+                formControlName="phone"
+                placeholder="+91....."
+                autocomplete="tel"
+              >
+              @if (isInvalid(phone)) {
+                <span class="form-error">{{ getError(phone, 'Phone') }}</span>
+              }
+            </div>
+
+            <div class="form-field" [class.form-field--error]="isInvalid(practiceArea)">
+              <label class="form-label" for="practiceArea">Practice Area *</label>
+              <select id="practiceArea" class="form-select" formControlName="practiceArea">
+                <option value="" disabled selected>Select a practice area</option>
+                @for (area of practiceAreas; track area) {
+                  <option [value]="area">{{ area }}</option>
+                }
+              </select>
+              @if (isInvalid(practiceArea)) {
+                <span class="form-error">{{ getError(practiceArea, 'Practice area') }}</span>
+              }
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="form-field" [class.form-field--error]="isInvalid(message)">
+            <label class="form-label" for="message">Brief Case Description *</label>
+            <textarea
+              id="message"
+              class="form-textarea"
+              formControlName="message"
+              rows="5"
+              placeholder="Please briefly describe your legal situation and how we can help you..."
+            ></textarea>
+            @if (isInvalid(message)) {
+              <span class="form-error">{{ getError(message, 'Message') }}</span>
+            }
+          </div>
+
+          <!-- Error Banner -->
+          @if (submitError()) {
+            <div class="form-error-banner">{{ submitError() }}</div>
+          }
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn-primary form-submit"
+            [disabled]="isSubmitting()"
+          >
+            @if (isSubmitting()) {
+              <span class="spinner"></span>
+              Sending...
+            } @else {
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            }
+          </button>
+
+          <p class="form-disclaimer">
+            By submitting this form, you agree that the information provided will be used solely
+            for the purpose of evaluating your legal matter. No attorney-client relationship is
+            formed until expressly agreed upon in writing.
+          </p>
+        </form>
+      }
+    </div>
+  </div>
+</section>

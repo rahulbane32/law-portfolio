@@ -1,0 +1,304 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ── Page Hero ──────────────────────────────────────────────────────────────
+.page-hero {
+  position: relative;
+  padding-top: 160px;
+  padding-bottom: $space-20;
+  background: $color-navy;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba($color-navy-light, 0.6) 0%, transparent 60%),
+      linear-gradient(160deg, rgba($color-gold, 0.05) 0%, transparent 50%);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba($color-gold, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba($color-gold, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+  }
+
+  &__content {
+    position: relative;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp($fs-4xl, 6vw, $fs-7xl);
+    font-weight: $fw-light;
+    color: $color-white;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-block: $space-3 $space-4;
+  }
+
+  &__subtitle {
+    font-size: $fs-lg;
+    color: rgba($color-white, 0.6);
+    font-weight: $fw-light;
+    max-width: 520px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+// ── Practice Grid ──────────────────────────────────────────────────────────
+.practice-section {
+  background: $color-off-white;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include xl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.practice-card {
+  background: $color-white;
+  border-radius: $radius-md;
+  padding: $space-8;
+  border: 1px solid $color-gray-200;
+  display: flex;
+  flex-direction: column;
+  transition: all $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, $color-gold, $color-gold-light);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform $transition-slow;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-lg;
+    border-color: transparent;
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-4;
+    margin-bottom: $space-5;
+  }
+
+  &__icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $fs-2xl;
+    font-weight: $fw-medium;
+    color: $color-navy;
+    line-height: 1.2;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    line-height: 1.75;
+    color: $color-gray-600;
+    margin-bottom: $space-6;
+    font-weight: $fw-light;
+  }
+
+  &__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin-bottom: $space-8;
+    flex-grow: 1;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: $space-3;
+      font-size: $fs-sm;
+      color: $color-gray-600;
+    }
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $fs-xs;
+    font-weight: $fw-semi;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-gold;
+    margin-top: auto;
+    transition: gap $transition-fast;
+
+    &:hover {
+      gap: $space-3;
+    }
+  }
+}
+
+.bullet-dot {
+  width: 6px;
+  height: 6px;
+  background: $color-gold;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+// ── Section Header ─────────────────────────────────────────────────────────
+.section-header {
+  max-width: 560px;
+
+  &--center {
+    text-align: center;
+    margin-inline: auto;
+  }
+}
+
+.section-title {
+  font-family: $font-display;
+  font-size: clamp($fs-3xl, 4vw, $fs-5xl);
+  font-weight: $fw-light;
+  color: $color-navy;
+  line-height: 1.1;
+  margin-bottom: $space-4;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  font-size: $fs-lg;
+  color: $color-gray-600;
+  line-height: 1.75;
+  font-weight: $fw-light;
+  margin: 0;
+}
+
+// ── Process ────────────────────────────────────────────────────────────────
+.process-section {
+  background: $color-white;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  margin-top: $space-12;
+  position: relative;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include lg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.process-step {
+  position: relative;
+  padding: $space-8 $space-6;
+  background: $color-off-white;
+  border-radius: $radius-md;
+  border: 1px solid $color-gray-200;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: rgba($color-gold, 0.3);
+    box-shadow: $shadow-md;
+  }
+
+  &__number {
+    display: block;
+    font-family: $font-display;
+    font-size: $fs-5xl;
+    font-weight: $fw-light;
+    color: rgba($color-gold, 0.2);
+    line-height: 1;
+    margin-bottom: $space-4;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $fs-xl;
+    font-weight: $fw-medium;
+    color: $color-navy;
+    margin-bottom: $space-3;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    line-height: 1.7;
+    color: $color-gray-600;
+    margin: 0;
+  }
+}
+
+// ── Services CTA ───────────────────────────────────────────────────────────
+.services-cta {
+  background: $color-navy;
+  padding-block: $space-16;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+
+    @include lg {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: clamp($fs-2xl, 3vw, $fs-4xl);
+    font-weight: $fw-light;
+    color: $color-white;
+    margin-bottom: $space-3;
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    font-size: $fs-base;
+    color: rgba($color-white, 0.55);
+    font-weight: $fw-light;
+    margin: 0;
+    max-width: 480px;
+  }
+
+  .btn-primary {
+    flex-shrink: 0;
+  }
+}

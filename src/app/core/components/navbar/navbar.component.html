@@ -1,0 +1,80 @@
+<nav [class]="navClass()">
+  <div class="navbar__inner container">
+    <!-- Brand -->
+    <a class="navbar__brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand__monogram">RG</span>
+      <span class="brand__text">
+        <span class="brand__name">Adv.R.G.Bane</span>
+        <span class="brand__title">Bombay HighCourt</span>
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="navbar__links" role="list">
+      @for (link of navLinks; track link.path) {
+        <li>
+          <a
+            class="navbar__link"
+            [routerLink]="link.path"
+            routerLinkActive="navbar__link--active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- CTA Desktop -->
+    <a class="btn-primary navbar__cta" routerLink="/contact">
+      Free Consultation
+    </a>
+
+    <!-- Hamburger -->
+    <button
+      class="navbar__burger"
+      [class.navbar__burger--open]="isMenuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    class="navbar__mobile-menu"
+    [class.navbar__mobile-menu--open]="isMenuOpen()"
+    role="dialog"
+    aria-label="Navigation menu"
+  >
+    <ul role="list">
+      @for (link of navLinks; track link.path) {
+        <li>
+          <a
+            class="mobile-link"
+            [routerLink]="link.path"
+            routerLinkActive="mobile-link--active"
+            [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+            (click)="closeMenu()"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+      <li>
+        <a class="btn-primary mobile-cta" routerLink="/contact" (click)="closeMenu()">
+          Free Consultation
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Backdrop -->
+@if (isMenuOpen()) {
+  <div class="navbar__backdrop" (click)="closeMenu()"></div>
+}

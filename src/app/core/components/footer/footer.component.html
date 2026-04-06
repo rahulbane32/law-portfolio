@@ -1,0 +1,91 @@
+<footer class="footer">
+  <!-- Top Bar -->
+  <div class="footer__top">
+    <div class="container footer__top-inner">
+      <p class="footer__tagline">Justice. Integrity. Results.</p>
+      <a class="btn-primary" routerLink="/contact">Schedule a Consultation</a>
+    </div>
+  </div>
+
+  <!-- Main Footer -->
+  <div class="footer__main">
+    <div class="container footer__grid">
+
+      <!-- Brand Column -->
+      <div class="footer__col footer__col--brand">
+        <div class="footer__brand">
+          <span class="footer__monogram">RG</span>
+          <div>
+            <p class="footer__name">Adv. R.G. Bane</p>
+            <p class="footer__title">Criminal & Family Lawyer</p>
+          </div>
+        </div>
+        <p class="footer__bio">
+          Dedicated to providing expert legal representation across criminal, family, and civil matters in India. Your rights and well-being are our priority.
+        </p>
+        <div class="footer__bar"></div>
+        <p class="footer__license">
+          Practicing Advocate – India &nbsp;·&nbsp; Over 20 Years of Experience
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer__col">
+        <h4 class="footer__heading">Quick Links</h4>
+        <ul class="footer__list">
+          @for (link of quickLinks; track link.path) {
+            <li>
+              <a [routerLink]="link.path" class="footer__link">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Practice Areas -->
+      <div class="footer__col">
+        <h4 class="footer__heading">Practice Areas</h4>
+        <ul class="footer__list">
+          @for (area of practiceAreas; track area) {
+            <li>
+              <a routerLink="/services" class="footer__link">{{ area }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer__col">
+        <h4 class="footer__heading">Contact</h4>
+        <ul class="footer__contact-list">
+          <li>
+            <span class="contact-icon">📍</span>
+            <span class="whitespace-pre">{{ contactInfo.address }}</span>
+          </li>
+          <li>
+            <span class="contact-icon">📞</span>
+            <a [href]="'tel:' + contactInfo.phone" class="footer__link">{{ contactInfo.phone }}</a>
+          </li>
+          <li>
+            <span class="contact-icon">✉️</span>
+            <a [href]="'mailto:' + contactInfo.email" class="footer__link">{{ contactInfo.email }}</a>
+          </li>
+          <li>
+            <span class="contact-icon">🕐</span>
+            <span>{{ contactInfo.hours }}</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>&copy; {{ currentYear }} Adv. R.G. Bane, Criminal & Family Lawyer. All rights reserved.</p>
+      <p class="footer__disclaimer">
+        Attorney advertising. Prior results do not guarantee similar outcomes.
+      </p>
+    </div>
+  </div>
+</footer>

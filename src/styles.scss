@@ -1,0 +1,167 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+// ─── Reset & Base ────────────────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-body;
+  font-weight: $fw-regular;
+  font-size: $fs-base;
+  line-height: 1.6;
+  color: $color-gray-800;
+  background-color: $color-white;
+  overflow-x: hidden;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+// ─── Typography Scale ────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: $fw-light;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: $color-navy;
+}
+
+p {
+  color: $color-gray-600;
+  line-height: 1.75;
+}
+
+// ─── Utility Classes ─────────────────────────────────────────────────────────
+.container {
+  @include container;
+}
+
+.section-pad {
+  padding-block: $space-24;
+
+  @include lg {
+    padding-block: $space-32;
+  }
+}
+
+.section-label {
+  @include section-label;
+  display: block;
+  margin-bottom: $space-3;
+}
+
+.gold-text {
+  @include gradient-text;
+}
+
+// ─── Buttons ─────────────────────────────────────────────────────────────────
+.btn-primary {
+  @include btn-base;
+  background: linear-gradient(135deg, $color-gold 0%, $color-gold-light 100%);
+  color: $color-navy;
+  font-weight: $fw-semi;
+  box-shadow: $shadow-gold;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-outline {
+  @include btn-base;
+  background: transparent;
+  color: $color-white;
+  border: 1px solid rgba(201,168,76,0.6);
+
+  &:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: $color-gold;
+    color: $color-gold;
+  }
+}
+
+.btn-outline-dark {
+  @include btn-base;
+  background: transparent;
+  color: $color-navy;
+  border: 1px solid $color-navy-light;
+
+  &:hover {
+    background: $color-navy;
+    color: $color-gold;
+    border-color: $color-navy;
+  }
+}
+
+// ─── Animations ──────────────────────────────────────────────────────────────
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+// ─── View Transitions ────────────────────────────────────────────────────────
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
