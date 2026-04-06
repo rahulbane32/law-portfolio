@@ -1,4 +1,4 @@
-# Jonathan Mercer – Law Portfolio Website
+# ADV R.G Bane – Law Portfolio Website
 
 A premium, production-grade Angular 18 portfolio website for an attorney, featuring lazy-loaded routes, Reactive Forms, responsive design, and a refined dark-navy + gold design system.
 
